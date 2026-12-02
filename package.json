@@ -1,0 +1,54 @@
+{
+  "name": "tg-channel-logger",
+  "version": "0.1.0",
+  "description": "Tiny, zero-dependency TypeScript logger that posts info / warning / error events (with JSON payloads) to named Telegram channels.",
+  "keywords": [
+    "telegram",
+    "logger",
+    "logging",
+    "notifications",
+    "channel",
+    "bot",
+    "alerts",
+    "email",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "skrpk",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
